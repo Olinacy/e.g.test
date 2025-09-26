@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>See-Through Rotating Cube</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .scene {
+      width: 300px;
+      height: 300px;
+      perspective: 1000px;
+    }
+
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-20deg) rotateY(20deg);
+      transition: transform 0.1s;
+    }
+
+    .face {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border: 2px solid rgba(0, 200, 255, 0.7);
+      background: rgba(0, 200, 255, 0.15);
+      box-sizing: border-box;
+    }
+
+    .front  { transform: translateZ(150px); }
+    .back   { transform: rotateY(180deg) translateZ(150px); }
+    .right  { transform: rotateY(90deg) translateZ(150px); }
+    .left   { transform: rotateY(-90deg) translateZ(150px); }
+    .top    { transform: rotateX(90deg) translateZ(150px); }
+    .bottom { transform: rotateX(-90deg) translateZ(150px); }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="cube" id="cube">
+      <div class="face front"></div>
+      <div class="face back"></div>
+      <div class="face right"></div>
+      <div class="face left"></div>
+      <div class="face top"></div>
+      <div class="face bottom"></div>
+    </div>
+  </div>
+
+  <script>
+    const cube = document.getElementById('cube');
+    let isDragging = false;
+    let previousX, previousY;
+    let rotationX = -20;
+    let rotationY = 20;
+
+    function updateCubeTransform() {
+      cube.style.transform = `rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
+    }
+
+    function onPointerDown(e) {
+      isDragging = true;
+      previousX = e.clientX || e.touches[0].clientX;
+      previousY = e.clientY || e.touches[0].clientY;
+    }
+
+    function onPointerMove(e) {
+      if (!isDragging) return;
+      const currentX = e.clientX || e.touches[0].clientX;
+      const currentY = e.clientY || e.touches[0].clientY;
+      const deltaX = currentX - previousX;
+      const deltaY = currentY - previousY;
+
+      rotationY += deltaX * 0.5;
+      rotationX -= deltaY * 0.5;
+
+      updateCubeTransform();
+
+      previousX = currentX;
+      previousY = currentY;
+    }
+
+    function onPointerUp() {
+      isDragging = false;
+    }
+
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('mousemove', onPointerMove);
+    document.addEventListener('mouseup', onPointerUp);
+
+    document.addEventListener('touchstart', onPointerDown, {passive: false});
+    document.addEventListener('touchmove', onPointerMove, {passive: false});
+    document.addEventListener('touchend', onPointerUp);
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Colored Rotating Cube</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: white;
+      background-image: 
+        linear-gradient(to right, #ddd 1px, transparent 1px),
+        linear-gradient(to bottom, #ddd 1px, transparent 1px);
+      background-size: 40px 40px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .scene {
+      width: 300px;
+      height: 300px;
+      perspective: 1000px;
+    }
+
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-20deg) rotateY(20deg);
+      transition: transform 0.1s;
+    }
+
+    .face {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      opacity: 0.85;
+      border: 2px solid rgba(0,0,0,0.25);
+      box-sizing: border-box;
+    }
+
+    .front  { background: red;    transform: translateZ(150px); }
+    .back   { background: yellow; transform: rotateY(180deg) translateZ(150px); }
+    .right  { background: orange; transform: rotateY(90deg) translateZ(150px); }
+    .left   { background: green;  transform: rotateY(-90deg) translateZ(150px); }
+    .top    { background: blue;   transform: rotateX(90deg) translateZ(150px); }
+    .bottom { background: purple; transform: rotateX(-90deg) translateZ(150px); }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="cube" id="cube">
+      <div class="face front"></div>
+      <div class="face back"></div>
+      <div class="face right"></div>
+      <div class="face left"></div>
+      <div class="face top"></div>
+      <div class="face bottom"></div>
+    </div>
+  </div>
+
+  <script>
+    const cube = document.getElementById('cube');
+    let isDragging = false;
+    let previousX, previousY;
+    let rotationX = -20;
+    let rotationY = 20;
+
+    function updateCubeTransform() {
+      cube.style.transform = `rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
+    }
+
+    function onPointerDown(e) {
+      isDragging = true;
+      previousX = e.clientX || e.touches[0].clientX;
+      previousY = e.clientY || e.touches[0].clientY;
+    }
+
+    function onPointerMove(e) {
+      if (!isDragging) return;
+      const currentX = e.clientX || e.touches[0].clientX;
+      const currentY = e.clientY || e.touches[0].clientY;
+      const deltaX = currentX - previousX;
+      const deltaY = currentY - previousY;
+
+      rotationY += deltaX * 0.5;
+      rotationX -= deltaY * 0.5;
+
+      updateCubeTransform();
+
+      previousX = currentX;
+      previousY = currentY;
+    }
+
+    function onPointerUp() {
+      isDragging = false;
+    }
+
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('mousemove', onPointerMove);
+    document.addEventListener('mouseup', onPointerUp);
+
+    document.addEventListener('touchstart', onPointerDown, {passive: false});
+    document.addEventListener('touchmove', onPointerMove, {passive: false});
+    document.addEventListener('touchend', onPointerUp);
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Two Rotating Cubes</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background-color: white;
+      background-image: 
+        linear-gradient(to right, #ddd 1px, transparent 1px),
+        linear-gradient(to bottom, #ddd 1px, transparent 1px);
+      background-size: 40px 40px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      font-family: Arial, sans-serif;
+    }
+
+    .scene {
+      width: 180px;  /* 60% of 300 */
+      height: 180px;
+      perspective: 800px;
+    }
+
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-20deg) rotateY(20deg);
+      transition: transform 0.1s;
+    }
+
+    .face {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      opacity: 0.9;
+      border: 2px solid rgba(0,0,0,0.25);
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+      font-weight: bold;
+      color: black;
+    }
+
+    .front  { background: red;    transform: translateZ(90px); }
+    .back   { background: yellow; transform: rotateY(180deg) translateZ(90px); }
+    .right  { background: orange; transform: rotateY(90deg) translateZ(90px); }
+    .left   { background: green;  transform: rotateY(-90deg) translateZ(90px); }
+    .top    { background: blue;   transform: rotateX(90deg) translateZ(90px); }
+    .bottom { background: purple; transform: rotateX(-90deg) translateZ(90px); }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="cube" id="cube1">
+      <div class="face front">1</div>
+      <div class="face back">2</div>
+      <div class="face right">3</div>
+      <div class="face left">4</div>
+      <div class="face top">5</div>
+      <div class="face bottom">6</div>
+    </div>
+  </div>
+
+  <div class="scene">
+    <div class="cube" id="cube2">
+      <div class="face front">1</div>
+      <div class="face back">2</div>
+      <div class="face right">3</div>
+      <div class="face left">4</div>
+      <div class="face top">5</div>
+      <div class="face bottom">6</div>
+    </div>
+  </div>
+
+  <script>
+    class DraggableCube {
+      constructor(cube) {
+        this.cube = cube;
+        this.isDragging = false;
+        this.previousX = 0;
+        this.previousY = 0;
+        this.rotationX = -20;
+        this.rotationY = 20;
+
+        this.bindEvents();
+        this.update();
+      }
+
+      update() {
+        this.cube.style.transform = `rotateX(${this.rotationX}deg) rotateY(${this.rotationY}deg)`;
+      }
+
+      onPointerDown = (e) => {
+        this.isDragging = true;
+        this.previousX = e.clientX || e.touches[0].clientX;
+        this.previousY = e.clientY || e.touches[0].clientY;
+      }
+
+      onPointerMove = (e) => {
+        if (!this.isDragging) return;
+        const currentX = e.clientX || e.touches[0].clientX;
+        const currentY = e.clientY || e.touches[0].clientY;
+        const deltaX = currentX - this.previousX;
+        const deltaY = currentY - this.previousY;
+
+        this.rotationY += deltaX * 0.5;
+        this.rotationX -= deltaY * 0.5;
+
+        this.update();
+
+        this.previousX = currentX;
+        this.previousY = currentY;
+      }
+
+      onPointerUp = () => {
+        this.isDragging = false;
+      }
+
+      bindEvents() {
+        this.cube.addEventListener('mousedown', this.onPointerDown);
+        document.addEventListener('mousemove', this.onPointerMove);
+        document.addEventListener('mouseup', this.onPointerUp);
+
+        this.cube.addEventListener('touchstart', this.onPointerDown, {passive: false});
+        document.addEventListener('touchmove', this.onPointerMove, {passive: false});
+        document.addEventListener('touchend', this.onPointerUp);
+      }
+    }
+
+    new DraggableCube(document.getElementById('cube1'));
+    new DraggableCube(document.getElementById('cube2'));
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dice Roll Cubes</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: white;
+      background-image: 
+        linear-gradient(to right, #ddd 1px, transparent 1px),
+        linear-gradient(to bottom, #ddd 1px, transparent 1px);
+      background-size: 40px 40px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      font-family: Arial, sans-serif;
+    }
+
+    .cubes-wrapper {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      width: 100%;
+      max-width: 600px;
+      margin-bottom: 40px;
+    }
+
+    .scene {
+      width: 180px;  /* 60% of 300 */
+      height: 180px;
+      perspective: 800px;
+    }
+
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-20deg) rotateY(20deg);
+      transition: transform 1s ease-out;
+    }
+
+    .face {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      opacity: 0.9;
+      border: 2px solid rgba(0,0,0,0.25);
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+      font-weight: bold;
+      color: black;
+    }
+
+    .front  { background: red;    transform: translateZ(90px); }
+    .back   { background: yellow; transform: rotateY(180deg) translateZ(90px); }
+    .right  { background: orange; transform: rotateY(90deg) translateZ(90px); }
+    .left   { background: green;  transform: rotateY(-90deg) translateZ(90px); }
+    .top    { background: blue;   transform: rotateX(90deg) translateZ(90px); }
+    .bottom { background: purple; transform: rotateX(-90deg) translateZ(90px); }
+
+    button {
+      padding: 12px 24px;
+      font-size: 18px;
+      font-weight: bold;
+      border: 2px solid black;
+      background: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #eee;
+    }
+
+    .blink {
+      animation: blink 0.5s alternate 4;
+    }
+    @keyframes blink {
+      from { opacity: 1; }
+      to   { opacity: 0.2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cubes-wrapper">
+    <div class="scene">
+      <div class="cube" id="cube1">
+        <div class="face front">1</div>
+        <div class="face back">2</div>
+        <div class="face right">3</div>
+        <div class="face left">4</div>
+        <div class="face top">5</div>
+        <div class="face bottom">6</div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="cube" id="cube2">
+        <div class="face front">1</div>
+        <div class="face back">2</div>
+        <div class="face right">3</div>
+        <div class="face left">4</div>
+        <div class="face top">5</div>
+        <div class="face bottom">6</div>
+      </div>
+    </div>
+  </div>
+
+  <button id="rollBtn">Throw the Dices</button>
+
+  <script>
+    class DiceCube {
+      constructor(cube) {
+        this.cube = cube;
+        this.value = 1;
+      }
+
+      roll() {
+        // dice faces mapping (number -> rotationX, rotationY)
+        const orientations = {
+          1: {x: 0, y: 0},
+          2: {x: 0, y: 180},
+          3: {x: 0, y: -90},
+          4: {x: 0, y: 90},
+          5: {x: -90, y: 0},
+          6: {x: 90, y: 0}
+        };
+
+        // random number 1-6
+        this.value = Math.floor(Math.random() * 6) + 1;
+        const {x, y} = orientations[this.value];
+
+        // add extra spins for effect
+        const extraX = 360 * (Math.floor(Math.random() * 4) + 1);
+        const extraY = 360 * (Math.floor(Math.random() * 4) + 1);
+
+        this.cube.style.transition = "transform 1.5s ease-out";
+        this.cube.style.transform = `rotateX(${x + extraX}deg) rotateY(${y + extraY}deg)`;
+
+        // remove old blink
+        this.cube.querySelectorAll('.face').forEach(face => face.classList.remove('blink'));
+
+        // after transition ends, blink result
+        setTimeout(() => {
+          let face;
+          switch(this.value) {
+            case 1: face = this.cube.querySelector('.front'); break;
+            case 2: face = this.cube.querySelector('.back'); break;
+            case 3: face = this.cube.querySelector('.right'); break;
+            case 4: face = this.cube.querySelector('.left'); break;
+            case 5: face = this.cube.querySelector('.top'); break;
+            case 6: face = this.cube.querySelector('.bottom'); break;
+          }
+          if (face) face.classList.add('blink');
+        }, 1600);
+      }
+    }
+
+    const dice1 = new DiceCube(document.getElementById('cube1'));
+    const dice2 = new DiceCube(document.getElementById('cube2'));
+
+    document.getElementById('rollBtn').addEventListener('click', () => {
+      dice1.roll();
+      dice2.roll();
+    });
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dice Roll Cubes</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: white;
+      background-image: 
+        linear-gradient(to right, #ddd 1px, transparent 1px),
+        linear-gradient(to bottom, #ddd 1px, transparent 1px);
+      background-size: 40px 40px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      font-family: Arial, sans-serif;
+    }
+
+    .cubes-wrapper {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      width: 100%;
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+
+    .scene {
+      width: 180px;  /* 60% of 300 */
+      height: 180px;
+      perspective: 800px;
+    }
+
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-20deg) rotateY(20deg);
+      transition: transform 1s ease-out;
+    }
+
+    .face {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      opacity: 0.9;
+      border: 2px solid rgba(0,0,0,0.25);
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+      font-weight: bold;
+      color: black;
+    }
+
+    .front  { background: red;    transform: translateZ(90px); }
+    .back   { background: yellow; transform: rotateY(180deg) translateZ(90px); }
+    .right  { background: orange; transform: rotateY(90deg) translateZ(90px); }
+    .left   { background: green;  transform: rotateY(-90deg) translateZ(90px); }
+    .top    { background: blue;   transform: rotateX(90deg) translateZ(90px); }
+    .bottom { background: purple; transform: rotateX(-90deg) translateZ(90px); }
+
+    button {
+      padding: 12px 24px;
+      font-size: 18px;
+      font-weight: bold;
+      border: 2px solid black;
+      background: white;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-bottom: 20px;
+    }
+    button:hover {
+      background: #eee;
+    }
+
+    .blink-number {
+      animation: blink 0.5s alternate 4;
+    }
+    @keyframes blink {
+      from { opacity: 1; }
+      to   { opacity: 0.2; }
+    }
+
+    .sum-box {
+      border: 2px solid black;
+      padding: 10px 20px;
+      min-width: 100px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      background: #fafafa;
+    }
+    .sum-box label {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 5px;
+      font-weight: normal;
+    }
+  </style>
+</head>
+<body>
+  <div class="cubes-wrapper">
+    <div class="scene">
+      <div class="cube" id="cube1">
+        <div class="face front"><span>1</span></div>
+        <div class="face back"><span>2</span></div>
+        <div class="face right"><span>3</span></div>
+        <div class="face left"><span>4</span></div>
+        <div class="face top"><span>5</span></div>
+        <div class="face bottom"><span>6</span></div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="cube" id="cube2">
+        <div class="face front"><span>1</span></div>
+        <div class="face back"><span>2</span></div>
+        <div class="face right"><span>3</span></div>
+        <div class="face left"><span>4</span></div>
+        <div class="face top"><span>5</span></div>
+        <div class="face bottom"><span>6</span></div>
+      </div>
+    </div>
+  </div>
+
+  <button id="rollBtn">Throw the Dices</button>
+
+  <div class="sum-box">
+    <label>Sum</label>
+    <span id="sumValue">-</span>
+  </div>
+
+  <script>
+    class DiceCube {
+      constructor(cube) {
+        this.cube = cube;
+        this.value = 1;
+      }
+
+      roll() {
+        // dice orientations
+        const orientations = {
+          1: {x: 0, y: 0},
+          2: {x: 0, y: 180},
+          3: {x: 0, y: -90},
+          4: {x: 0, y: 90},
+          5: {x: -90, y: 0},
+          6: {x: 90, y: 0}
+        };
+
+        this.value = Math.floor(Math.random() * 6) + 1;
+        const {x, y} = orientations[this.value];
+
+        const extraX = 360 * (Math.floor(Math.random() * 4) + 1);
+        const extraY = 360 * (Math.floor(Math.random() * 4) + 1);
+
+        this.cube.style.transition = "transform 1.5s ease-out";
+        this.cube.style.transform = `rotateX(${x + extraX}deg) rotateY(${y + extraY}deg)`;
+
+        // remove old blink class
+        this.cube.querySelectorAll('.face span').forEach(num => num.classList.remove('blink-number'));
+
+        return new Promise(resolve => {
+          setTimeout(() => {
+            let selector;
+            switch(this.value) {
+              case 1: selector = '.front span'; break;
+              case 2: selector = '.back span'; break;
+              case 3: selector = '.right span'; break;
+              case 4: selector = '.left span'; break;
+              case 5: selector = '.top span'; break;
+              case 6: selector = '.bottom span'; break;
+            }
+            const numSpan = this.cube.querySelector(selector);
+            if (numSpan) numSpan.classList.add('blink-number');
+            resolve(this.value);
+          }, 1600);
+        });
+      }
+    }
+
+    const dice1 = new DiceCube(document.getElementById('cube1'));
+    const dice2 = new DiceCube(document.getElementById('cube2'));
+    const sumValue = document.getElementById('sumValue');
+
+    document.getElementById('rollBtn').addEventListener('click', async () => {
+      const v1Promise = dice1.roll();
+      const v2Promise = dice2.roll();
+
+      const v1 = await v1Promise;
+      const v2 = await v2Promise;
+
+      sumValue.textContent = v1 + v2;
+    });
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Three Dice Roll Cubes</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: white;
+      background-image: 
+        linear-gradient(to right, #ddd 1px, transparent 1px),
+        linear-gradient(to bottom, #ddd 1px, transparent 1px);
+      background-size: 40px 40px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      font-family: Arial, sans-serif;
+    }
+
+    .cubes-wrapper {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      width: 100%;
+      max-width: 900px;
+      margin-bottom: 30px;
+    }
+
+    .scene {
+      width: 180px;
+      height: 180px;
+      perspective: 800px;
+    }
+
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-20deg) rotateY(20deg);
+      transition: transform 1s ease-out;
+    }
+
+    .face {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      opacity: 0.9;
+      border: 2px solid rgba(0,0,0,0.25);
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+      font-weight: bold;
+      color: black;
+    }
+
+    .face span {
+      /* white outline on numbers */
+      text-shadow: 
+        -2px -2px 0 #fff,  
+         2px -2px 0 #fff,
+        -2px  2px 0 #fff,
+         2px  2px 0 #fff;
+    }
+
+    .front  { background: red;    transform: translateZ(90px); }
+    .back   { background: yellow; transform: rotateY(180deg) translateZ(90px); }
+    .right  { background: orange; transform: rotateY(90deg) translateZ(90px); }
+    .left   { background: green;  transform: rotateY(-90deg) translateZ(90px); }
+    .top    { background: blue;   transform: rotateX(90deg) translateZ(90px); }
+    .bottom { background: purple; transform: rotateX(-90deg) translateZ(90px); }
+
+    button {
+      padding: 12px 24px;
+      font-size: 18px;
+      font-weight: bold;
+      border: 2px solid black;
+      background: white;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-bottom: 20px;
+    }
+    button:hover {
+      background: #eee;
+    }
+
+    .blink-number {
+      animation: blink 0.5s alternate 4;
+    }
+    @keyframes blink {
+      from { opacity: 1; }
+      to   { opacity: 0.2; }
+    }
+
+    .sum-box {
+      border: 2px solid black;
+      padding: 10px 20px;
+      min-width: 120px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      background: #fafafa;
+    }
+    .sum-box label {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 5px;
+      font-weight: normal;
+    }
+  </style>
+</head>
+<body>
+  <div class="cubes-wrapper">
+    <div class="scene">
+      <div class="cube" id="cube1">
+        <div class="face front"><span>1</span></div>
+        <div class="face back"><span>2</span></div>
+        <div class="face right"><span>3</span></div>
+        <div class="face left"><span>4</span></div>
+        <div class="face top"><span>5</span></div>
+        <div class="face bottom"><span>6</span></div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="cube" id="cube2">
+        <div class="face front"><span>1</span></div>
+        <div class="face back"><span>2</span></div>
+        <div class="face right"><span>3</span></div>
+        <div class="face left"><span>4</span></div>
+        <div class="face top"><span>5</span></div>
+        <div class="face bottom"><span>6</span></div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="cube" id="cube3">
+        <div class="face front"><span>1</span></div>
+        <div class="face back"><span>2</span></div>
+        <div class="face right"><span>3</span></div>
+        <div class="face left"><span>4</span></div>
+        <div class="face top"><span>5</span></div>
+        <div class="face bottom"><span>6</span></div>
+      </div>
+    </div>
+  </div>
+
+  <button id="rollBtn">Throw the Dices</button>
+
+  <div class="sum-box">
+    <label>Sum</label>
+    <span id="sumValue">-</span>
+  </div>
+
+  <script>
+    class DiceCube {
+      constructor(cube) {
+        this.cube = cube;
+        this.value = 1;
+      }
+
+      roll() {
+        const orientations = {
+          1: {x: 0, y: 0},
+          2: {x: 0, y: 180},
+          3: {x: 0, y: -90},
+          4: {x: 0, y: 90},
+          5: {x: -90, y: 0},
+          6: {x: 90, y: 0}
+        };
+        this.value = Math.floor(Math.random() * 6) + 1;
+        const {x, y} = orientations[this.value];
+
+        const extraX = 360 * (Math.floor(Math.random() * 4) + 1);
+        const extraY = 360 * (Math.floor(Math.random() * 4) + 1);
+
+        this.cube.style.transition = "transform 1.5s ease-out";
+        this.cube.style.transform = `rotateX(${x + extraX}deg) rotateY(${y + extraY}deg)`;
+
+        this.cube.querySelectorAll('.face span').forEach(num => num.classList.remove('blink-number'));
+
+        return new Promise(resolve => {
+          setTimeout(() => {
+            let selector;
+            switch(this.value) {
+              case 1: selector = '.front span'; break;
+              case 2: selector = '.back span'; break;
+              case 3: selector = '.right span'; break;
+              case 4: selector = '.left span'; break;
+              case 5: selector = '.top span'; break;
+              case 6: selector = '.bottom span'; break;
+            }
+            const numSpan = this.cube.querySelector(selector);
+            if (numSpan) numSpan.classList.add('blink-number');
+            resolve(this.value);
+          }, 1600);
+        });
+      }
+    }
+
+    const dice1 = new DiceCube(document.getElementById('cube1'));
+    const dice2 = new DiceCube(document.getElementById('cube2'));
+    const dice3 = new DiceCube(document.getElementById('cube3'));
+    const sumValue = document.getElementById('sumValue');
+
+    document.getElementById('rollBtn').addEventListener('click', async () => {
+      const v1Promise = dice1.roll();
+      const v2Promise = dice2.roll();
+      const v3Promise = dice3.roll();
+
+      const [v1, v2, v3] = await Promise.all([v1Promise, v2Promise, v3Promise]);
+
+      sumValue.textContent = v1 + v2 + v3;
+    });
+  </script>
+</body>
+</html>
